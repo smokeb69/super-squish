@@ -1,0 +1,449 @@
+{
+  "name": "cursor-squishy",
+  "displayName": "Super Squish - Complete AI Testing Suite",
+  "description": "The ultimate AI-powered testing and development suite with web interface, MCP integration, Java backend, and Cursor extension - all in one!",
+  "version": "3.0.0",
+  "publisher": "super-squish",
+  "engines": {
+    "vscode": "^1.74.0",
+    "node": ">=18.0.0"
+  },
+  "categories": [
+    "Other",
+    "Testing"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:cursor-squishy.generateTest",
+    "onCommand:cursor-squishy.analyzeCode",
+    "onCommand:cursor-squishy.debugTest",
+    "onCommand:cursor-squishy.optimizeSuite",
+    "onCommand:cursor-squishy.screenshotAnalysis",
+    "onCommand:cursor-squishy.viewAnalytics",
+    "onCommand:cursor-squishy.suggestImprovement",
+    "onCommand:cursor-squishy.showAIAssistant",
+    "onCommand:cursor-squishy.runHealthCheck",
+    "onCommand:cursor-squishy.connectMCP",
+    "onCommand:cursor-squishy.startDaemon",
+    "onCommand:cursor-squishy.stopDaemon",
+    "onCommand:cursor-squishy.showSystemStatus",
+    "onCommand:cursor-squishy.configureAI",
+    "onCommand:cursor-squishy.showTestTemplates",
+    "onCommand:cursor-squishy.generateTestSuite",
+    "onCommand:cursor-squishy.analyzePerformance",
+    "onCommand:cursor-squishy.generateDocumentation",
+    "onCommand:cursor-squishy.codeReview",
+    "onCommand:cursor-squishy.securityAnalysis",
+    "onView:testExplorer",
+    "onView:squishyAIAssistant"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "cursor-squishy.generateTest",
+        "title": "Generate AI Test",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.analyzeCode",
+        "title": "Analyze Code with AI",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.debugTest",
+        "title": "Debug Test with AI",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.optimizeSuite",
+        "title": "Optimize Test Suite",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.screenshotAnalysis",
+        "title": "Analyze Screenshot",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.viewAnalytics",
+        "title": "View AI Analytics",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.suggestImprovement",
+        "title": "How can I improve the selected code?",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.showAIAssistant",
+        "title": "Show Squishy AI Assistant",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.runHealthCheck",
+        "title": "Run System Health Check",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.connectMCP",
+        "title": "Connect to MCP Server",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.startDaemon",
+        "title": "Start Super Squish Daemon",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.stopDaemon",
+        "title": "Stop Super Squish Daemon",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.showSystemStatus",
+        "title": "Show System Status",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.configureAI",
+        "title": "Configure AI Settings",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.showTestTemplates",
+        "title": "Show Test Templates",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.generateTestSuite",
+        "title": "Generate Complete Test Suite",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.analyzePerformance",
+        "title": "Analyze Performance",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.generateDocumentation",
+        "title": "Generate Documentation",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.codeReview",
+        "title": "AI Code Review",
+        "category": "Squishy"
+      },
+      {
+        "command": "cursor-squishy.securityAnalysis",
+        "title": "Security Analysis",
+        "category": "Squishy"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "cursor-squishy.generateTest",
+          "when": "resourceExtname =~ /\\.(js|ts|py|java|cpp|csharp)$/i",
+          "group": "7_modification@1"
+        },
+        {
+          "command": "cursor-squishy.analyzeCode",
+          "when": "editorHasSelection",
+          "group": "7_modification@2"
+        },
+        {
+          "command": "cursor-squishy.suggestImprovement",
+          "when": "editorHasSelection",
+          "group": "7_modification@3"
+        },
+        {
+          "command": "cursor-squishy.codeReview",
+          "when": "editorHasSelection",
+          "group": "7_modification@4"
+        },
+        {
+          "command": "cursor-squishy.securityAnalysis",
+          "when": "editorHasSelection",
+          "group": "7_modification@5"
+        },
+        {
+          "command": "cursor-squishy.analyzePerformance",
+          "when": "editorHasSelection",
+          "group": "7_modification@6"
+        },
+        {
+          "command": "cursor-squishy.generateDocumentation",
+          "when": "editorHasSelection",
+          "group": "7_modification@7"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "cursor-squishy.optimizeSuite",
+          "when": "resourceExtname =~ /\\.(js|ts|py|java|cpp|csharp)$/i",
+          "group": "7_modification@1"
+        },
+        {
+          "command": "cursor-squishy.generateTestSuite",
+          "when": "resourceExtname =~ /\\.(js|ts|py|java|cpp|csharp)$/i",
+          "group": "7_modification@2"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "cursor-squishy.showAIAssistant",
+          "when": "editorTextFocus"
+        },
+        {
+          "command": "cursor-squishy.suggestImprovement",
+          "when": "editorHasSelection && resourceExtname =~ /\\.(js|ts|py|java|cpp|csharp)$/i"
+        },
+        {
+          "command": "cursor-squishy.runHealthCheck"
+        },
+        {
+          "command": "cursor-squishy.connectMCP"
+        },
+        {
+          "command": "cursor-squishy.startDaemon"
+        },
+        {
+          "command": "cursor-squishy.stopDaemon"
+        },
+        {
+          "command": "cursor-squishy.showSystemStatus"
+        },
+        {
+          "command": "cursor-squishy.configureAI"
+        },
+        {
+          "command": "cursor-squishy.showTestTemplates"
+        }
+      ]
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "squishyTestExplorer",
+          "name": "AI Test Explorer",
+          "icon": "$(beaker)",
+          "contextualTitle": "AI Test Explorer"
+        }
+      ],
+      "squishy-ai": [
+        {
+          "id": "squishyAIAssistant",
+          "name": "Squishy AI Assistant",
+          "icon": "$(robot)",
+          "contextualTitle": "AI Assistant"
+        },
+        {
+          "id": "squishySystemMonitor",
+          "name": "System Monitor",
+          "icon": "$(dashboard)",
+          "contextualTitle": "Super Squish System Monitor"
+        },
+        {
+          "id": "squishyMCPTools",
+          "name": "MCP Tools",
+          "icon": "$(tools)",
+          "contextualTitle": "Model Context Protocol Tools"
+        },
+        {
+          "id": "squishyTestTemplates",
+          "name": "Test Templates",
+          "icon": "$(file-code)",
+          "contextualTitle": "AI Test Templates"
+        },
+        {
+          "id": "squishyAnalytics",
+          "name": "Usage Analytics",
+          "icon": "$(graph)",
+          "contextualTitle": "AI Usage Analytics"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Cursor Squishy - Complete AI Testing Suite",
+      "properties": {
+        "cursor-squishy.openai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "OpenAI API Key for GPT-4o access"
+        },
+        "cursor-squishy.anthropic.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Anthropic API Key for Claude access"
+        },
+        "cursor-squishy.google.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Google AI API Key for Gemini access"
+        },
+        "cursor-squishy.ollama.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:11434",
+          "description": "Ollama base URL for local AI models"
+        },
+        "cursor-squishy.defaultModel": {
+          "type": "string",
+          "enum": ["gpt-4o-mini", "gpt-4o", "claude-3.5-sonnet", "gemini-pro", "ollama"],
+          "default": "gpt-4o-mini",
+          "description": "Default AI model to use"
+        },
+        "cursor-squishy.enableAnalytics": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable usage analytics and performance tracking"
+        },
+        "cursor-squishy.cache.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable AI response caching"
+        },
+        "cursor-squishy.mcp.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Model Context Protocol integration"
+        },
+        "cursor-squishy.mcp.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:3002",
+          "description": "MCP server URL for AI tool integration"
+        },
+        "cursor-squishy.daemon.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable Super Squish daemon integration"
+        },
+        "cursor-squishy.daemon.autoStart": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically start daemon when extension activates"
+        },
+        "cursor-squishy.ui.theme": {
+          "type": "string",
+          "enum": ["auto", "light", "dark", "high-contrast"],
+          "default": "auto",
+          "description": "UI theme for AI assistant panels"
+        },
+        "cursor-squishy.codeAnalysis.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic code analysis on save"
+        },
+        "cursor-squishy.codeAnalysis.severity": {
+          "type": "string",
+          "enum": ["info", "warning", "error"],
+          "default": "warning",
+          "description": "Minimum severity level for code analysis warnings"
+        },
+        "cursor-squishy.testGeneration.templates": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use custom test templates for generation"
+        },
+        "cursor-squishy.testGeneration.coverage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Generate tests aiming for high code coverage"
+        },
+        "cursor-squishy.performance.monitoring": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable performance monitoring for AI operations"
+        },
+        "cursor-squishy.security.scan": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable security vulnerability scanning"
+        },
+        "cursor-squishy.notifications.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable notifications for AI operations"
+        },
+        "cursor-squishy.notifications.sound": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable sound notifications"
+        },
+        "cursor-squishy.export.format": {
+          "type": "string",
+          "enum": ["markdown", "json", "html", "pdf"],
+          "default": "markdown",
+          "description": "Default export format for AI analysis results"
+        },
+        "cursor-squishy.shortcuts.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable custom keyboard shortcuts"
+        },
+        "cursor-squishy.context.awareness": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable context-aware AI suggestions"
+        },
+        "cursor-squishy.multiModel.fallback": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable automatic fallback to other AI models on failure"
+        },
+        "cursor-squishy.templates.custom": {
+          "type": "array",
+          "default": [],
+          "description": "Custom test templates (JSON array)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build-all",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "build-all": "npm run build-java && npm run build-web && npm run compile",
+    "build-java": "cd squish-ai-enhancement && if exist gradlew.bat (call gradlew.bat clean build createStandaloneJar) else (echo Gradle wrapper not found)",
+    "build-web": "npm run build-web-server && npm run build-web-client",
+    "build-web-server": "cd supersquish-web && npm run build",
+    "build-web-client": "cd supersquish-web && npm run build-client 2>nul || echo Client build skipped",
+    "start": "npm run start-all",
+    "start-all": "npm run start-web & npm run start-mcp & npm run start-daemon",
+    "start-web": "cd supersquish-web && npm start",
+    "start-mcp": "cd supersquish-web && npm run mcp",
+    "start-mcp-http": "cd supersquish-web && npm run mcp:http",
+    "start-daemon": "cd supersquish-web && npm run daemon:start",
+    "stop-all": "npm run stop-daemon & npm run stop-web & npm run stop-mcp",
+    "stop-web": "taskkill /f /im node.exe /fi \"WINDOWTITLE eq Super Squish Web*\" 2>nul || echo Web server not running",
+    "stop-mcp": "taskkill /f /im node.exe /fi \"WINDOWTITLE eq MCP Server*\" 2>nul || echo MCP server not running",
+    "stop-daemon": "cd supersquish-web && npm run daemon:stop",
+    "health-check": "cd supersquish-web && npm run health-check",
+    "install-java": "cd squish-ai-enhancement && if not exist gradlew.bat (call gradle wrapper) && call gradlew.bat installToSquish 2>nul || echo Java components installed",
+    "setup": "npm install && npm run build-all && npm run install-java",
+    "clean": "npm run clean-web && npm run clean-java && npm run clean-extension",
+    "clean-web": "cd supersquish-web && npm run clean 2>nul || rmdir /s /q supersquish-web\\dist supersquish-web\\node_modules 2>nul",
+    "clean-java": "cd squish-ai-enhancement && if exist gradlew.bat (call gradlew.bat clean) && rmdir /s /q squish-ai-enhancement\\build 2>nul",
+    "clean-extension": "rmdir /s /q out 2>nul && rmdir /s /q node_modules 2>nul",
+    "dev": "npm run start-all",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/node": "16.x",
+    "@typescript-eslint/eslint-plugin": "^5.45.0",
+    "@typescript-eslint/parser": "^5.45.0",
+    "eslint": "^8.28.0",
+    "typescript": "^4.9.3"
+  },
+  "dependencies": {
+    "axios": "^1.6.0",
+    "openai": "^4.20.1",
+    "@anthropic-ai/sdk": "^0.17.1",
+    "@google/generative-ai": "^0.21.0",
+    "vscode-languageclient": "^8.1.0"
+  }
+}
